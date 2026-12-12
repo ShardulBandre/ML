@@ -1,0 +1,302 @@
+MLDL Practical Viva Questions & Answers (Labs 1 – 12)
+Top 20 Exam Revision Questions & Short Answers for Every Practical • Verified on Lab Datasets
+
+================================================================================
+Lab 1: Data Preparation & EDA (Heart Dataset)
+Dataset: Heart.csv • Short answers for practical exam revision.
+================================================================================
+1. What is EDA? Exploratory Data Analysis: examining data to understand its structure, quality, and patterns before modeling.
+2. What is data preparation? Preparing data for analysis or modeling, such as selecting, cleaning, and splitting it.
+3. What is pandas? A Python library for manipulating and analyzing structured tabular data.
+4. What is a DataFrame? A two-dimensional labeled table with rows and columns.
+5. What is a Series? A one-dimensional labeled array, such as a single DataFrame column.
+6. What is a CSV file? A comma-separated values text file used to store tabular data.
+7. What does read_csv() do? It reads a CSV file into a pandas DataFrame.
+8. What does head() do? It displays the first five rows by default.
+9. What does shape return? A tuple of row and column counts; here (303, 15).
+10. What does isnull() do? It returns a Boolean mask marking missing values as True.
+11. Why use isnull().sum()? To count missing values separately for every column.
+12. Which columns have missing values here? Ca has four missing entries and Thal has two.
+13. What does dtypes return? The data type of each DataFrame column.
+14. What are int64, float64, and object? Integer, floating-point, and general object types; object columns here contain text.
+15. How do you count zeros in a column? Use (df == 0).sum() for counts across all columns.
+16. Is zero the same as a missing value? No. Zero can be valid data; NaN represents a missing value.
+17. How do you calculate mean age? Use df["Age"].mean(); the result here is about 54.44 years.
+18. How do you select multiple columns? Pass a list of column names, for example df[["Age", "Sex"]].
+19. Why split data into training and testing sets? Training data fits the model; testing data evaluates it on unseen examples.
+20. What are test_size and random_state? test_size=0.25 reserves 25% for testing; random_state=42 makes the randomized split repeatable.
+
+================================================================================
+Lab 2: Data Preparation & EDA (Housing Dataset)
+Dataset: USA_Housing.csv • Short answers for practical exam revision.
+================================================================================
+1. What is the main objective of Lab 2? To inspect feature distributions using histograms and identify outliers using boxplots on the Housing dataset.
+2. What is the shape of USA_Housing.csv? It contains 5,000 rows and 7 columns (6 numerical features and 1 text Address column).
+3. Which libraries are used for plotting in this lab? Matplotlib (matplotlib.pyplot) and Seaborn (seaborn).
+4. How do you select only numerical columns in pandas? Using df.select_dtypes(include=['int64', 'float64']).
+5. What is a histogram? A bar-like chart that groups continuous numerical data into bins to show its frequency distribution.
+6. What does a KDE curve on a histogram represent? Kernel Density Estimation: a smooth line estimating the probability density function of the variable.
+7. What distribution do Price and Avg. Area Income follow here? Both follow symmetric, bell-shaped normal (Gaussian) distributions.
+8. Which feature in USA_Housing.csv shows a multimodal distribution? Avg. Area Number of Bedrooms, which clusters around discrete bedroom counts (2, 3, 4, 5, and 6).
+9. What is skewness in a distribution? A measure of asymmetry where data leans left (negative skew) or right (positive skew) around the mean.
+10. What is a boxplot? A five-number summary chart showing minimum, Q1, median (Q2), Q3, and maximum, along with outliers.
+11. What is an outlier? An extreme observation that lies far outside the normal range of the rest of the dataset.
+12. What is the Interquartile Range (IQR)? The spread of the middle 50% of data, calculated as Q3 minus Q1.
+13. How are boxplot whiskers calculated? Lower whisker is Q1 - 1.5 * IQR and upper whisker is Q3 + 1.5 * IQR; points beyond them are outliers.
+14. Which feature has the most outliers in USA_Housing.csv? Price has the highest number of IQR outliers (35 outliers).
+15. Which numerical feature has zero outliers here? Avg. Area Number of Bedrooms has 0 outliers.
+16. What does describe() provide? Summary statistics including count, mean, standard deviation, min, quartiles (25%, 50%, 75%), and max.
+17. Are there any missing values in USA_Housing.csv? No, all 7 columns have 0 missing values.
+18. What is the difference between plt.subplots() and plt.figure()? plt.figure() creates a single plot canvas, while plt.subplots() creates a grid of multiple subplot axes.
+19. Why is plt.tight_layout() used? It automatically adjusts spacing so subplot titles and axis labels do not overlap.
+20. Why is outlier detection important before regression? Extreme outliers can distort mean values and pull a linear regression line away from the true trend.
+
+================================================================================
+Lab 3: Regression Technique (House Price Prediction)
+Dataset: House Price_dataset.csv • Short answers for practical exam revision.
+================================================================================
+1. What type of machine learning problem is House Price Prediction? Supervised regression, because the target variable (price) is continuous.
+2. What is the shape of House Price_dataset.csv? It has 2,016 rows and 6 columns (Unnamed: 0, beds, baths, size, zip_code, price).
+3. Which input features and target variable are used? Input features (X) are beds, baths, size, and zip_code; target variable (y) is price.
+4. What is Linear Regression? A statistical algorithm that models the linear relationship between input features and a continuous target.
+5. What is the mathematical equation of Multiple Linear Regression? y = b0 + b1*x1 + b2*x2 + ... + bn*xn, where b0 is the intercept and bi are feature coefficients.
+6. What is a scatter plot used for in this practical? To visualize the relationship between house size and price, and later actual versus predicted prices.
+7. What is the correlation between house size and price here? Moderate positive correlation (r ≈ 0.44), meaning larger houses generally sell at higher prices.
+8. How does the 75:25 split divide the 2,016 rows? 1,512 rows go into the training set and 504 rows go into the testing set.
+9. What does model.fit(X_train, y_train) do? It trains the Linear Regression model by finding coefficients that minimize squared prediction errors.
+10. What does model.predict(X_test) do? It uses the learned linear equation to estimate house prices for unseen test properties.
+11. What is MSE (Mean Squared Error)? The average of the squared differences between actual and predicted values; it penalizes large errors heavily.
+12. What is MAE (Mean Absolute Error)? The average of the absolute differences between actual and predicted prices in original currency units.
+13. Why is MSE much larger than MAE in house price prediction? Because errors in hundreds of thousands of dollars are squared in MSE.
+14. What is R2 (Coefficient of Determination)? A metric between 0 and 1 showing the proportion of variance in price explained by the model.
+15. What R2 score is achieved on House Price_dataset.csv? Approximately 0.5867, meaning the four features explain about 58.7% of price variation.
+16. Why are there extreme price values around $25 million in this dataset? Two properties with small square footage have $25,000,000 prices, acting as high-leverage outliers.
+17. What does the diagonal dashed line represent in the Actual vs. Predicted plot? The ideal fit line (y = x) where predicted prices exactly equal actual prices.
+18. What is Ordinary Least Squares (OLS)? The standard optimization method in Linear Regression that minimizes the sum of squared residuals.
+19. What is the difference between independent and dependent variables? Independent variables (X) are input predictors; the dependent variable (y) is the output being predicted.
+20. How can R2 be improved on this dataset? By removing extreme price outliers, one-hot encoding zip_code as categorical, or using tree-based regressors.
+
+================================================================================
+Lab 4: Graduate Admission Prediction
+Dataset: Admission_Predict.csv • Short answers for practical exam revision.
+================================================================================
+1. What is the problem statement in Lab 4? To predict a student's Chance of Admit based on academic scores and profile ratings using Linear Regression.
+2. How many records and columns are in Admission_Predict.csv? 400 rows and 9 columns before dropping Serial No.
+3. Why do we apply df.columns.str.strip() on this dataset? To remove trailing spaces in column names such as 'LOR ' and 'Chance of Admit '.
+4. How do you check for duplicate records in pandas? Using df.duplicated().sum(), which returns 0 duplicates here.
+5. Why is the Serial No. column dropped before modeling? It is merely a sequential row index (1 to 400) with zero predictive value.
+6. Which seven input features are selected? GRE Score, TOEFL Score, University Rating, SOP, LOR, CGPA, and Research.
+7. What is the target variable and its value range? Chance of Admit, a continuous probability ranging from 0.34 to 0.97.
+8. What train-test split ratio is used in Lab 4? 80% training (320 rows) and 20% testing (80 rows) using test_size=0.20.
+9. Why is Linear Regression used even though the lab title mentions classification? Because Chance of Admit is a continuous numerical probability (0.34 to 0.97), not discrete classes.
+10. Which feature has the strongest positive impact on Chance of Admit? CGPA, which has the largest positive regression coefficient and highest correlation with admission chance.
+11. What do SOP and LOR stand for? Statement of Purpose and Letter of Recommendation, rated on a 1 to 5 scale.
+12. What type of variable is Research in this dataset? A binary integer variable (1 if the student has research experience, 0 otherwise).
+13. What R2 score does the model achieve on the test set? Approximately 0.8212, indicating that 82.12% of admission chance variance is explained.
+14. Why are MSE (0.0046) and MAE (0.0480) very small here? Because the target variable Chance of Admit lies between 0 and 1, so errors are small decimals.
+15. What is the difference between dropna() and drop_duplicates()? dropna() removes rows with missing NaN values, while drop_duplicates() removes identical repeated rows.
+16. What is multicollinearity? A condition where two or more input features (like GRE Score, TOEFL Score, and CGPA) are strongly correlated with each other.
+17. How do you inspect learned feature weights in scikit-learn? By accessing the model.coef_ attribute after fitting the model.
+18. What does model.intercept_ represent? The predicted baseline value of y when all input features equal zero.
+19. What is underfitting vs. overfitting? Underfitting occurs when a model is too simple to capture data patterns; overfitting occurs when it memorizes training noise.
+20. How could you convert this regression output into a binary admission decision? By applying a probability threshold (for example, predicting Admit = 1 if Chance of Admit >= 0.75).
+
+================================================================================
+Lab 5: Clustering – K-Means & Hierarchical
+Dataset: Mall_Customers.csv • Short answers for practical exam revision.
+================================================================================
+1. What is clustering? An unsupervised machine learning technique that groups similar data points together without predefined labels.
+2. Why is clustering called unsupervised learning? Because there is no target variable (y); the algorithm discovers hidden patterns directly from input features.
+3. Which two features are selected from Mall_Customers.csv? Annual Income (k$) and Spending Score (1-100) across 200 customers.
+4. Why is feature scaling (StandardScaler) important before clustering? Both K-Means and Hierarchical Clustering use Euclidean distance, so scaling prevents larger-range features from dominating.
+5. How does StandardScaler transform data? It standardizes each feature to have a mean of 0 and a standard deviation of 1: z = (x - mean) / std.
+6. How does the K-Means algorithm work? It initializes k centroids, assigns each point to its nearest centroid, updates centroids as cluster means, and repeats until convergence.
+7. What is WCSS (Within-Cluster Sum of Squares)? The sum of squared distances between each point and its assigned cluster centroid (stored in kmeans.inertia_).
+8. What is the Elbow Method? Plotting WCSS against different values of k (1 to 10) to find the bend ("elbow") where adding clusters gives diminishing returns.
+9. What is the optimal number of clusters (k) for Mall_Customers.csv? k = 5 clusters, clearly visible at the elbow bend and in the 2D scatter plot.
+10. What does init='k-means++' do? It selects initial cluster centroids far apart from one another to speed up convergence and avoid poor local optima.
+11. What is Hierarchical Clustering? A clustering method that builds a nested tree of clusters either bottom-up (Agglomerative) or top-down (Divisive).
+12. How does Agglomerative Clustering work? It starts with each customer as an individual cluster and iteratively merges the two closest clusters until k clusters remain.
+13. What is a dendrogram? A tree-like diagram showing the hierarchical sequence and Euclidean distances at which clusters are merged.
+14. What does Ward linkage minimize? It minimizes the total within-cluster variance when merging two clusters.
+15. What does fit_predict() do? It fits the clustering model to the scaled features and immediately returns cluster labels (0 to 4) for every customer.
+16. What are the five customer segments identified in Mall_Customers.csv? (1) High income–high spending, (2) High income–low spending, (3) Low income–high spending, (4) Low income–low spending, and (5) Average income–average spending.
+17. Which cluster represents the most valuable marketing target? The high-income, high-spending cluster (mean income ~$86.5k, mean spending score ~82.1).
+18. Why do K-Means and Hierarchical Clustering produce nearly identical segments here? Because the five customer groups in the 2D income–spending space are well separated and compact.
+19. What is a key difference between K-Means and Hierarchical Clustering? K-Means requires pre-specifying k and scales well to large datasets, whereas Hierarchical Clustering builds a full dendrogram without pre-specifying k but is slower on large datasets.
+20. How are customer clusters evaluated without ground-truth labels? Using internal metrics like WCSS (inertia) and Silhouette Score, alongside domain analysis of cluster centroids.
+
+================================================================================
+Lab 6: K-Nearest Neighbors Classification
+Dataset: diabetes.csv • Short answers for practical exam revision.
+================================================================================
+1. What is K-Nearest Neighbors (KNN)? A supervised, non-parametric algorithm that classifies a data point based on the majority class of its k closest neighbors.
+2. Why is KNN called a lazy learner? Because it stores the training dataset during training and performs distance computations only at prediction time.
+3. What is the dataset shape and target variable in Lab 6? diabetes.csv has 768 rows and 9 columns, with Outcome (0 = non-diabetic, 1 = diabetic) as the binary target.
+4. Which distance metric does KNeighborsClassifier use by default? Euclidean distance (Minkowski distance with p = 2).
+5. Why is feature scaling mandatory for KNN? Because features like Insulin (0–846) and Glucose (0–199) have much larger ranges than DiabetesPedigreeFunction (0.08–2.42) and would otherwise dominate distance calculations.
+6. Why do we fit StandardScaler only on X_train and transform X_test? To prevent data leakage so test set mean and variance do not influence training preprocessing.
+7. What is the effect of choosing a very small k (e.g., k = 1) vs. a very large k? Very small k makes the model sensitive to noise (overfitting), while very large k oversmooths class boundaries (underfitting).
+8. Why is an odd value of k (such as k = 5) preferred in binary classification? An odd k prevents tie votes when determining the majority class among neighbors.
+9. What is a confusion matrix? A 2x2 table comparing actual labels against predicted labels: True Negatives (TN), False Positives (FP), False Negatives (FN), and True Positives (TP).
+10. What are the confusion matrix values obtained on diabetes.csv? TN = 94, FP = 29, FN = 32, and TP = 37 across 192 test samples.
+11. How is Accuracy defined and what score is achieved here? Accuracy = (TP + TN) / Total; here it is 131 / 192 ≈ 0.6823 (68.23%).
+12. What is Error Rate and how is it calculated? Error Rate is the proportion of misclassified samples: 1 - Accuracy (or (FP + FN) / Total), which is 0.3177 (31.77%).
+13. What is Precision? Precision = TP / (TP + FP); out of all patients predicted diabetic, how many actually have diabetes (~56.06%).
+14. What is Recall (Sensitivity)? Recall = TP / (TP + FN); out of all actual diabetic patients, how many were correctly detected (~53.62%).
+15. Which metric is more critical in medical diagnosis: Precision or Recall? Recall, because missing an actual diabetic patient (False Negative) delays critical medical treatment.
+16. What is the F1-Score? The harmonic mean of Precision and Recall: 2 * (Precision * Recall) / (Precision + Recall).
+17. What is a False Positive (Type I Error) in this context? Predicting a healthy patient as diabetic when their true Outcome is 0.
+18. What is a False Negative (Type II Error) in this context? Predicting a diabetic patient as healthy when their true Outcome is 1.
+19. How does KNN handle non-linear decision boundaries? Naturally, because classification is decided locally by nearby training points rather than a global linear hyperplane.
+20. What are two limitations of KNN? Prediction becomes slow on very large datasets, and performance degrades in high dimensions (the curse of dimensionality).
+
+================================================================================
+Lab 7: Bank Customer Churn Prediction Using ANN
+Dataset: Churn_Modelling.csv • Short answers for practical exam revision.
+================================================================================
+1. What is an Artificial Neural Network (ANN)? A deep learning model composed of interconnected layers of artificial neurons inspired by biological neural networks.
+2. What is the objective of Lab 7? To predict whether a bank customer will leave the bank (Exited = 1) or stay (Exited = 0) using an ANN classifier.
+3. What is the size of Churn_Modelling.csv and which columns are dropped? 10,000 rows and 14 columns; RowNumber, CustomerId, and Surname are dropped because they are non-predictive identifiers.
+4. How are categorical variables encoded in this dataset? Gender is binary-encoded with LabelEncoder (0/1), and Geography (France, Spain, Germany) is one-hot encoded with pd.get_dummies(..., drop_first=True).
+5. Why do we set drop_first=True during one-hot encoding? To avoid the dummy variable trap (perfect multicollinearity) by representing n categories with n - 1 binary columns.
+6. What train-test split and scaling are applied? 80% training (8,000 rows) and 20% testing (2,000 rows), followed by StandardScaler normalization.
+7. What does a Sequential model in Keras represent? A linear stack of neural network layers where data flows sequentially from input to output.
+8. What is a Dense layer? A fully connected neural layer where every neuron receives input from every neuron in the previous layer.
+9. What is the ReLU activation function and why is it used in hidden layers? Rectified Linear Unit, f(x) = max(0, x); it introduces non-linearity and prevents the vanishing gradient problem.
+10. Why is the Sigmoid activation function used in the output layer? Sigmoid squashes outputs into the range (0, 1), representing the probability of customer churn.
+11. What is a Dropout layer and why is Dropout(0.2) added? Dropout randomly deactivates 20% of neurons during each training step to reduce overfitting.
+12. What does binary_crossentropy loss measure? It measures the difference between true binary class labels (0 or 1) and predicted churn probabilities.
+13. What is the Adam optimizer? Adaptive Moment Estimation: an optimization algorithm that combines momentum and adaptive learning rates for fast, stable training.
+14. What are epochs and batch_size during training? An epoch is one complete pass through the entire training dataset; batch_size (32) is the number of samples processed before each weight update.
+15. What is validation_split=0.2 in model.fit()? It holds out 20% of the training data to monitor validation accuracy and loss after every epoch.
+16. How are continuous sigmoid probabilities converted into binary class predictions? By applying a 0.5 threshold: probabilities greater than 0.5 are classified as 1 (churn), otherwise 0.
+17. What test accuracy does the ANN achieve on Churn_Modelling.csv? Approximately 85.5% to 86.5% accuracy on unseen test customers.
+18. Why does the dataset exhibit class imbalance? About 79.6% of customers stayed (0) while only 20.4% churned (1).
+19. How can we tell from training/validation loss curves if the model is overfitting? Overfitting occurs when training loss continues decreasing while validation loss starts rising.
+20. How can recall on churned customers (Exited = 1) be improved? By applying class weights, oversampling minority churn cases (SMOTE), or lowering the classification threshold below 0.5.
+
+================================================================================
+Lab 8: Data Preparation & EDA (Titanic Dataset)
+Dataset: titanic_dataset.csv • Short answers for practical exam revision.
+================================================================================
+1. What is the shape of titanic_dataset.csv? It contains 1,309 passenger rows and 12 columns.
+2. Which columns in titanic_dataset.csv contain missing values? Cabin (1,014 missing), Age (263 missing), Embarked (2 missing), and Fare (1 missing).
+3. Are there any duplicate rows in titanic_dataset.csv? No, df.duplicated().sum() returns 0 duplicate records.
+4. What are the average Age and average Fare in this dataset? Average Age is approximately 29.88 years, and average Fare is approximately 33.30.
+5. What are the male and female passenger counts? 843 male passengers and 466 female passengers (counted via value_counts()).
+6. Which five columns are extracted for focused analysis? Pclass, Sex, Age, Fare, and Survived.
+7. How are missing values in Age and Fare handled in Lab 8? They are imputed (filled) using each column's median value via fillna().
+8. Why is median imputation preferred over mean imputation for Age and Fare? Because Fare and Age are right-skewed with high outliers, and the median is unaffected by extreme values.
+9. What does Pclass represent in the Titanic dataset? Passenger ticket class (1 = First Class, 2 = Second Class, 3 = Third Class), a proxy for socioeconomic status.
+10. What does the Survived column indicate? Binary survival outcome: 0 = Did not survive, 1 = Survived.
+11. What does value_counts() do in pandas? It returns the frequency count of each unique category in a Series in descending order.
+12. What is a countplot in Seaborn? A bar chart showing the counts of observations in each categorical bin, optionally split by a hue variable.
+13. What pattern is revealed when visualizing Survived by Sex? Female passengers had a much higher survival rate than male passengers.
+14. What does the Fare histogram show? A strongly right-skewed distribution where most passengers paid low fares and a few paid over 500.
+15. What does the Fare boxplot reveal? Numerous upper outliers corresponding to luxury first-class tickets.
+16. Why do we use .copy() when extracting a subset of columns? To create an independent DataFrame and avoid pandas SettingWithCopyWarning during imputation.
+17. What is data imputation? The process of replacing missing data values with substituted estimates such as mean, median, or mode.
+18. Why was the Cabin column excluded from modeling features? Because over 77% of its entries (1,014 out of 1,309) are missing.
+19. What is univariate vs. bivariate analysis? Univariate analysis examines one variable at a time (e.g., Age histogram); bivariate analysis examines relationships between two variables (e.g., Survived vs. Sex).
+20. What data types are present across the extracted columns? Integer (Pclass, Survived), float (Age, Fare), and object/string (Sex).
+
+================================================================================
+Lab 9: Data Preparation & EDA (Wine Quality)
+Dataset: winequality-red.csv • Short answers for practical exam revision.
+================================================================================
+1. What is the shape of winequality-red.csv? 1,599 rows (red wine samples) and 12 columns (11 physicochemical features + quality score).
+2. Why is sep=None, engine='python' helpful when reading winequality-red.csv? It automatically detects the delimiter whether the CSV uses commas or semicolons.
+3. Are there missing or duplicate values in winequality-red.csv? There are 0 missing values and 240 duplicate rows.
+4. What are the data types of all 12 columns? Eleven features are float64 (continuous chemical measurements) and quality is int64 (integer rating from 3 to 8).
+5. What is the difference between mean and median? Mean is the arithmetic average of values; median is the middle value when data is sorted.
+6. What does standard deviation measure? It measures the average spread or dispersion of data points around the mean.
+7. Why do residual sugar and chlorides show many upper outliers on boxplots? Most wines have low sugar and chloride levels, while a few sweet or high-mineral wines have much higher values.
+8. Which physicochemical feature has the strongest positive correlation with wine quality? Alcohol content, with a Pearson correlation of approximately +0.48.
+9. Which feature has the strongest negative correlation with wine quality? Volatile acidity (acetic acid), with a correlation of approximately -0.39 (high levels give a vinegar taste).
+10. What does a boxplot of alcohol vs. quality show? Higher-rated wines (quality 7 and 8) have noticeably higher median alcohol content than lower-rated wines.
+11. What is a correlation heatmap? A color-coded grid displaying pairwise correlation coefficients between all numerical variables.
+12. What does df.corr() compute? The Pearson correlation coefficient (r), ranging from -1 (perfect negative) to +1 (perfect positive).
+13. Why is the diagonal of a correlation heatmap always 1.00? Because every variable has a perfect positive correlation of 1 with itself.
+14. What strong chemical relationship appears between fixed acidity and pH? A strong negative correlation (r ≈ -0.68), because higher acidity corresponds to lower pH values.
+15. What does annot=True do in sns.heatmap()? It prints the numeric correlation values inside each colored cell of the heatmap.
+16. What does fmt='.2f' control in sns.heatmap()? It formats the annotated correlation numbers to two decimal places.
+17. What is multicollinearity in the context of this heatmap? Strong correlations among predictor features, such as free sulfur dioxide and total sulfur dioxide (r ≈ 0.67).
+18. Why do we rotate x-axis labels (plt.xticks(rotation=45)) on multi-feature boxplots? To prevent long chemical feature names from overlapping horizontally.
+19. Is quality in winequality-red.csv balanced across all scores? No, most wines are rated 5 or 6, while scores 3, 4, 7, and 8 have far fewer samples.
+20. How can this dataset be used in supervised learning? Either as a regression problem predicting the numeric quality score or as a classification problem grouping wines into good vs. average quality.
+
+================================================================================
+Lab 10: Regression Using Car Price Dataset
+Dataset: CarPrice_Dataset.csv • Short answers for practical exam revision.
+================================================================================
+1. What is the goal of Lab 10? To predict car selling prices from technical specifications and categorical attributes using Multiple Linear Regression.
+2. What is the shape of CarPrice_Dataset.csv? 205 rows (cars) and 26 columns, with 0 missing values.
+3. Why is car_ID dropped during preprocessing? Because car_ID is a unique row identifier (1 to 205) that carries no predictive information about car price.
+4. How is the CarName column preprocessed before encoding? The brand name is extracted from the first word (e.g., 'alfa-romero', 'audi', 'bmw') to reduce high cardinality before one-hot encoding.
+5. How do you separate numerical and categorical columns in pandas? Using select_dtypes(include=['int64', 'float64']) for numerical and select_dtypes(include=['object']) for categorical columns.
+6. Give examples of numerical and categorical attributes in CarPrice_Dataset.csv. Numerical: wheelbase, curbweight, enginesize, horsepower, citympg; Categorical: fueltype, aspiration, carbody, drivewheel, enginelocation.
+7. Why must categorical attributes be encoded before Linear Regression? Linear Regression performs mathematical multiplication on numeric inputs and cannot directly process text strings.
+8. How does One-Hot Encoding (pd.get_dummies) work? It creates a separate binary (0/1) indicator column for each category level.
+9. What is the purpose of drop_first=True in pd.get_dummies()? It drops one reference category per feature to prevent perfect linear dependence among dummy columns.
+10. What train-test split ratio is used in Lab 10? 80% training (164 cars) and 20% testing (41 cars) using test_size=0.20.
+11. Which numerical features correlate most strongly with car price? Enginesize, curbweight, horsepower, and carwidth show strong positive correlations with price.
+12. What R2 score does Linear Regression achieve on the test set? Approximately 0.9096, meaning the model explains nearly 91% of variance in car prices.
+13. What do MSE and MAE measure on CarPrice_Dataset.csv? MSE (~7,136,800) measures average squared price error, while MAE (~$1,820.62) measures average absolute dollar prediction error.
+14. Why can Linear Regression occasionally predict negative prices for very cheap cars? Because an unconstrained linear hyperplane can extrapolate below zero when multiple negative-weight features combine.
+15. What is high cardinality in categorical features? When a text column (like full CarName) has too many unique values, creating excessive dummy columns and overfitting risk.
+16. Why is random_state=42 important on a small 205-row dataset? With only 41 test samples, different random splits can noticeably change R2, so fixing the seed ensures reproducible results.
+17. What is feature engineering in Lab 10? Extracting CarBrand from the raw CarName string to create a cleaner, lower-cardinality categorical predictor.
+18. What does the scatter plot of Actual vs. Predicted Car Prices show? Points cluster closely along the red 45-degree diagonal line, confirming strong linear predictive accuracy.
+19. What happens if a test set contains a category not seen in training? Using pd.get_dummies() on the full preprocessed DataFrame before splitting ensures aligned columns across train and test sets.
+20. How could overfitting from many one-hot encoded brand columns be reduced? By applying regularized regression techniques such as Ridge (L2) or Lasso (L1) Regression.
+
+================================================================================
+Lab 11: Regression Using Temperature Dataset
+Dataset: temperatures_Dataset.csv • Short answers for practical exam revision.
+================================================================================
+1. What is the objective of Lab 11? To predict annual average temperature (ANNUAL) from the twelve monthly temperature observations (JAN to DEC) using Linear Regression.
+2. What is the shape of temperatures_Dataset.csv? 117 rows (annual records from 1901 to 2017) and 18 columns, with 0 missing values.
+3. Which columns are selected as input features and target variable? Input features (X) are JAN through DEC (12 months), and the target variable (y) is ANNUAL.
+4. What do the monthly histograms reveal about temperature distributions? Each month displays an approximately bell-shaped distribution centered around its seasonal mean temperature.
+5. What do the monthly boxplots show across the 12 months? A clear seasonal cycle where temperatures peak during summer months (MAY–JUN) and are lowest in winter (DEC–JAN).
+6. What train-test split is used in Lab 11? 80% training (93 records) and 20% testing (24 records) with test_size=0.20.
+7. Why is the R2 score extraordinarily high (~0.9950) in this practical? Because ANNUAL temperature is mathematically derived as the arithmetic average of the 12 monthly temperatures (JAN–DEC).
+8. What would the theoretical regression coefficients be if ANNUAL were an exact unweighted mean of 12 months? Each of the 12 monthly coefficients would equal 1/12 (≈ 0.0833) with an intercept of 0.
+9. Why is R2 slightly below 1.0000 (0.9950 instead of 1.0)? Due to minor rounding to two decimal places in the recorded CSV values and slight seasonal weighting.
+10. What are the MSE and MAE values obtained on the test set? MSE is approximately 0.00244 and MAE is approximately 0.0296 °C—meaning predictions are accurate within ~0.03 degrees.
+11. What does the Actual vs. Predicted Annual Temperature plot look like? Almost every test point lies directly on the ideal diagonal y = x line.
+12. Why is data leakage a crucial concept to remember here? Columns like JAN-FEB, MAR-MAY, JUN-SEP, and OCT-DEC in the CSV are seasonal averages; excluding them ensures we predict purely from monthly inputs.
+13. What is time-series vs. tabular regression treatment here? Although records span years 1901–2017, Lab 11 treats each year's 12 monthly readings as an independent tabular observation.
+14. How does df.dropna() behave when there are no missing values? It returns all 117 rows unchanged without dropping any records.
+15. What does plt.suptitle() do when plotting 12 monthly histograms? It places a single overarching title above the entire 12-subplot figure grid.
+16. Why are all 12 monthly boxplots plotted on a single figure? Plotting them side by side makes it easy to compare medians, spreads, and outliers across seasons.
+17. What is a residual in Linear Regression? The difference between the actual observed value and the model's predicted value (e = y - y_hat).
+18. What does a small MAE of 0.03 mean physically? On average, the predicted annual temperature differs from the actual recorded annual temperature by only 0.03 °C.
+19. What happens if one month's value is missing in unseen data? LinearRegression cannot predict with NaN inputs, so missing monthly values must be imputed first.
+20. Which Python libraries perform the modeling and evaluation in Lab 11? scikit-learn (train_test_split, LinearRegression, mean_squared_error, mean_absolute_error, r2_score).
+
+================================================================================
+Lab 12: Classification Using Iris Dataset
+Dataset: iris.csv • Short answers for practical exam revision.
+================================================================================
+1. What type of machine learning task is Lab 12? Multi-class supervised classification, classifying Iris flowers into three species based on four measurements.
+2. Why is header=None required when loading iris.csv? Because the CSV file has no header row and begins directly with the first flower's measurements; without header=None, row 1 would be lost as column names.
+3. What are the shape, input features, and target classes of iris.csv? 150 rows and 5 columns: four features (Sepal Length, Sepal Width, Petal Length, Petal Width) and three target species (Iris-setosa, Iris-versicolor, Iris-virginica).
+4. How is the dataset split into training and testing sets? 75% training (112 flowers) and 25% testing (38 flowers) using test_size=0.25 and random_state=42.
+5. What is a Decision Tree Classifier? A supervised tree-structured model that recursively splits data using feature thresholds to create pure class leaf nodes.
+6. What are root node, internal nodes, and leaf nodes in a Decision Tree? The root node is the top initial split, internal nodes represent intermediate feature decision tests, and leaf nodes output final predicted classes.
+7. What splitting criteria does DecisionTreeClassifier use? Gini Impurity (default) or Entropy (Information Gain) to measure node class purity.
+8. What is Gini Impurity? A metric measuring how often a randomly chosen sample would be misclassified; a pure node containing one species has Gini = 0.0.
+9. Which features are most important for separating Iris species? Petal Length and Petal Width cleanly separate Iris-setosa and distinguish versicolor from virginica.
+10. What confusion matrix is produced on the 38 test flowers? A 3x3 diagonal matrix [[15, 0, 0], [0, 11, 0], [0, 0, 12]] with zero misclassifications.
+11. What accuracy, precision, recall, and F1-score are achieved on the test set? All four metrics equal 1.0000 (100% classification performance on the test split).
+12. Why is average='weighted' passed to precision_score, recall_score, and f1_score? Because Iris has three classes (multi-class), and 'weighted' averages each class's score weighted by its number of true samples.
+13. What does plot_tree(..., filled=True) visualize? It draws the trained Decision Tree diagram, coloring nodes by majority species and displaying split thresholds, Gini scores, and sample counts.
+14. What is clf.classes_ in scikit-learn? An attribute storing the sorted unique class labels learned during fit() (used to label confusion matrix axes).
+15. What is overfitting in Decision Trees and how can it be prevented? Unconstrained trees can grow overly deep and memorize training noise; pruning parameters like max_depth or min_samples_split prevent overfitting.
+16. Does a Decision Tree require feature scaling (StandardScaler)? No, because threshold-based splits (e.g., Petal Length <= 2.45) are unaffected by feature scale.
+17. How does a Decision Tree handle multi-class problems natively? Each leaf node stores class counts across all three species and predicts the class with the highest count.
+18. What is the difference between a Confusion Matrix for binary vs. 3-class classification? Binary classification produces a 2x2 matrix, whereas 3-class classification produces a 3x3 matrix with correct predictions along the main diagonal.
+19. What are the advantages of Decision Trees? They are easy to interpret and visualize, handle non-linear relationships, and require minimal data preprocessing.
+20. What is Random Forest and how does it relate to Lab 12? Random Forest is an ensemble of many Decision Trees trained on random subsets of data and features to improve stability and reduce variance.
