@@ -1,0 +1,19 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+# Load dataset
+df = pd.read_csv('Heart.csv')
+# a) Shape of the data
+print("a) Dataset Shape:", df.shape)
+# b) Identify missing values
+print("\nb) Missing Values per Column:\n", df.isnull().sum())
+# c) Data type of each column
+print("\nc) Data Types:\n", df.dtypes)
+# d) Count of zero values in each column
+print("\nd) Zero Values Count per Column:\n", (df == 0).sum())
+# e) Mean age of patients
+print(f"\ne) Mean Age of Patients: {df['Age'].mean():.2f}")
+# f) Extract specific columns and split into 75% train, 25% test
+cols = ['Age', 'Sex', 'ChestPain', 'RestBP', 'Chol']
+df_selected = df[cols]
+train_df, test_df = train_test_split(df_selected, test_size=0.25, random_state=42)
+print(f"\nf) Training set shape: {train_df.shape}, Testing set shape: {test_df.shape}")
