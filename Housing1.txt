@@ -1,0 +1,28 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+# Load dataset
+df = pd.read_csv('USA_Housing.csv')
+print("Dataset Shape:", df.shape)
+print("\nMissing Values:\n", df.isnull().sum())
+# Select all numerical columns
+num_cols = df.select_dtypes(include=['int64', 'float64']).columns.tolist()
+# 1. Histograms for all numerical features (Distribution Analysis)
+fig, axes = plt.subplots(2, 3, figsize=(15, 8))
+axes = axes.flatten()
+for i, col in enumerate(num_cols):
+    sns.histplot(df[col], bins=25, kde=True, ax=axes[i], color='steelblue', 
+edgecolor='black')
+    axes[i].set_title(f'Histogram: {col}')
+plt.suptitle('Histograms of Numerical Features (Distribution Analysis)', fontsize=14)
+plt.tight_layout()
+plt.show()
+# 2. Boxplots for all numerical features (Outlier Detection)
+fig, axes = plt.subplots(2, 3, figsize=(15, 8))
+axes = axes.flatten()
+for i, col in enumerate(num_cols):
+    sns.boxplot(y=df[col], ax=axes[i], color='lightcoral')
+    axes[i].set_title(f'Boxplot: {col}')
+plt.suptitle('Boxplots of Numerical Features (Outlier Identification)', fontsize=14)
+plt.tight_layout()
+plt.show()
