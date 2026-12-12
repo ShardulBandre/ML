@@ -1,0 +1,48 @@
+# MLDL Practical Lab - 9: Data Preparation & EDA Using Wine Quality Dataset
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# 1. Read dataset and identify shape
+df = pd.read_csv('winequality-red.csv', sep=None, engine='python')
+print("Dataset Shape:", df.shape)
+
+# 2. Identify missing and duplicate values
+print("\nMissing Values:\n", df.isnull().sum())
+print("\nDuplicate Values:", df.duplicated().sum())
+
+# 3. Display data types
+print("\nData Types:\n", df.dtypes)
+
+# 4. Mean, median, and standard deviation of numerical features
+stats = pd.DataFrame({
+    'Mean': df.mean(),
+    'Median': df.median(),
+    'Std Dev': df.std()
+})
+print("\nSummary Statistics:\n", stats.round(4))
+
+# 5. Generate histograms and boxplots
+df.hist(figsize=(14, 10), bins=20, edgecolor='black')
+plt.suptitle('Wine Features Histograms', fontsize=16)
+plt.tight_layout()
+plt.show()
+
+plt.figure(figsize=(14, 6))
+sns.boxplot(data=df)
+plt.xticks(rotation=45)
+plt.title('Boxplots of Wine Physicochemical Properties')
+plt.show()
+
+# 6. Analyze relationship between alcohol content and wine quality
+print(f"\nCorrelation between Alcohol and Quality: {df['alcohol'].corr(df['quality']):.4f}")
+plt.figure(figsize=(7, 5))
+sns.boxplot(x='quality', y='alcohol', data=df, hue='quality', palette='viridis', legend=False)
+plt.title('Alcohol Content vs Wine Quality')
+plt.show()
+
+# 7. Generate correlation heatmap
+plt.figure(figsize=(10, 8))
+sns.heatmap(df.corr(), annot=True, fmt='.2f', cmap='coolwarm')
+plt.title('Correlation Heatmap')
+plt.show()

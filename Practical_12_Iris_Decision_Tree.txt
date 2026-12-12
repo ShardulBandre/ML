@@ -1,0 +1,47 @@
+# MLDL Practical - 12: Classification Using Iris Dataset
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score, f1_score
+
+# A. Read dataset (header=None because iris.csv starts directly with data rows) and assign column names
+df = pd.read_csv('iris.csv', header=None)
+df.columns = ['Sepal Length', 'Sepal Width', 'Petal Length', 'Petal Width', 'Species']
+
+# B. Identify missing values
+print("Missing Values:\n", df.isnull().sum())
+df = df.dropna()
+
+# C. Separate independent and dependent variables
+X = df[['Sepal Length', 'Sepal Width', 'Petal Length', 'Petal Width']]
+y = df['Species']
+
+# D. Split into training (75%) and testing (25%) sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+
+# E & F. Apply Decision Tree Classification and predict
+clf = DecisionTreeClassifier(random_state=42)
+clf.fit(X_train, y_train)
+y_pred = clf.predict(X_test)
+
+# G. Evaluate using confusion matrix, accuracy, precision, recall, and F1-score
+cm = confusion_matrix(y_test, y_pred)
+print("\nConfusion Matrix:\n", cm)
+print(f"Accuracy:  {accuracy_score(y_test, y_pred):.4f}")
+print(f"Precision: {precision_score(y_test, y_pred, average='weighted'):.4f}")
+print(f"Recall:    {recall_score(y_test, y_pred, average='weighted'):.4f}")
+print(f"F1-Score:  {f1_score(y_test, y_pred, average='weighted'):.4f}")
+
+# H. Visualize classification results (Confusion Matrix & Decision Tree)
+fig, axes = plt.subplots(1, 2, figsize=(15, 5))
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=clf.classes_, yticklabels=clf.classes_, ax=axes[0])
+axes[0].set_title('Confusion Matrix')
+axes[0].set_xlabel('Predicted')
+axes[0].set_ylabel('Actual')
+
+plot_tree(clf, feature_names=X.columns, class_names=clf.classes_, filled=True, ax=axes[1])
+axes[1].set_title('Decision Tree Structure')
+plt.tight_layout()
+plt.show()

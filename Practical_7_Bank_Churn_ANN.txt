@@ -1,0 +1,57 @@
+# MLDL Practical Lab - 7: Bank Customer Churn Prediction Using ANN
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler, LabelEncoder
+from sklearn.metrics import accuracy_score, confusion_matrix
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import Input, Dense, Dropout
+
+# 1. Read dataset
+df = pd.read_csv('Churn_Modelling.csv')
+
+# 2 & 3. Preprocess, encode categorical variables, select features & target
+X = df.drop(columns=['RowNumber', 'CustomerId', 'Surname', 'Exited'])
+y = df['Exited']
+
+le = LabelEncoder()
+X['Gender'] = le.fit_transform(X['Gender'])
+X = pd.get_dummies(X, columns=['Geography'], drop_first=True)
+
+# 4. Split data (80% train, 20% test) and scale
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.20, random_state=42)
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# 5. Initialize and build ANN model
+model = Sequential([
+    Input(shape=(X_train.shape[1],)),
+    Dense(16, activation='relu'),
+    Dropout(0.2),
+    Dense(8, activation='relu'),
+    Dense(1, activation='sigmoid')
+])
+model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+
+# 6. Train model
+history = model.fit(X_train, y_train, validation_split=0.2, epochs=50, batch_size=32, verbose=0)
+
+# 7 & 8. Predict and print accuracy & confusion matrix
+y_pred = (model.predict(X_test, verbose=0) > 0.5).astype(int)
+print(f"Test Accuracy Score: {accuracy_score(y_test, y_pred):.4f}")
+print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+
+# 9. Visualize training and validation accuracy and loss
+fig, axes = plt.subplots(1, 2, figsize=(12, 4))
+axes[0].plot(history.history['accuracy'], label='Train Accuracy')
+axes[0].plot(history.history['val_accuracy'], label='Val Accuracy')
+axes[0].set_title('Model Accuracy')
+axes[0].legend()
+
+axes[1].plot(history.history['loss'], label='Train Loss')
+axes[1].plot(history.history['val_loss'], label='Val Loss')
+axes[1].set_title('Model Loss')
+axes[1].legend()
+plt.tight_layout()
+plt.show()

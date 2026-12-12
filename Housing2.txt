@@ -1,0 +1,48 @@
+# Step 1: Import libraries and load dataset
+import pandas as pd
+import matplotlib.pyplot as plt
+
+df = pd.read_csv("House Price_dataset.csv")
+df.head()
+
+# Step 2: Check data and select numeric columns
+print("Shape:", df.shape)
+print(df.dtypes)
+
+numeric = df.select_dtypes(include="number")
+print(numeric.columns.tolist())
+
+# Step 3: Create histograms for all numerical columns
+numeric.hist(bins=20, figsize=(12, 8),
+             edgecolor="black")
+plt.suptitle("Histograms of numerical features")
+plt.tight_layout()
+plt.show()
+
+# Step 4: Analyze the distributions
+numeric.skew().round(2)
+
+# Step 5: Generate separate boxplots
+fig, axes = plt.subplots(2, 3, figsize=(12, 8))
+
+for col, ax in zip(numeric.columns, axes.flat):
+    ax.boxplot(numeric[col].dropna())
+    ax.set_title(col)
+    ax.set_ylabel("Value")
+
+plt.tight_layout()
+plt.show()
+
+# Step 6: Identify and count outliers using IQR
+Q1 = numeric.quantile(0.25)
+Q3 = numeric.quantile(0.75)
+IQR = Q3 - Q1
+
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+
+outliers = (numeric < lower) | (numeric > upper)
+print(outliers.sum())
+
+# Step 7: Display examples of flagged housing prices
+df.loc[outliers["price"], ["beds", "baths", "size", "price"]].head()

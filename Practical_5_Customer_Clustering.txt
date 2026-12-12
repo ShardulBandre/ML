@@ -1,0 +1,60 @@
+# MLDL Practical Lab - 5: Clustering Technique - K-Means & Hierarchical
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans, AgglomerativeClustering
+import scipy.cluster.hierarchy as sch
+
+# 1. Read and preprocess dataset
+df = pd.read_csv('Mall_Customers.csv').dropna()
+
+# 2. Select Annual Income and Spending Score
+X = df[['Annual Income (k$)', 'Spending Score (1-100)']]
+
+# 3. Feature scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# 4. Elbow Method to determine optimal clusters
+wcss = []
+for k in range(1, 11):
+    kmeans = KMeans(n_clusters=k, init='k-means++', random_state=42, n_init=10)
+    kmeans.fit(X_scaled)
+    wcss.append(kmeans.inertia_)
+
+plt.figure(figsize=(7, 4))
+plt.plot(range(1, 11), wcss, marker='o')
+plt.title('Elbow Method')
+plt.xlabel('Number of Clusters (k)')
+plt.ylabel('WCSS')
+plt.show()
+
+# 5. Implement K-Means clustering (k=5)
+kmeans = KMeans(n_clusters=5, init='k-means++', random_state=42, n_init=10)
+df['KMeans_Cluster'] = kmeans.fit_predict(X_scaled)
+
+# 6 & 7. Hierarchical Clustering & Dendrogram
+plt.figure(figsize=(10, 5))
+sch.dendrogram(sch.linkage(X_scaled, method='ward'))
+plt.title('Customer Dendrogram')
+plt.xlabel('Customers')
+plt.ylabel('Euclidean Distances')
+plt.show()
+
+hc = AgglomerativeClustering(n_clusters=5, metric='euclidean', linkage='ward')
+df['HC_Cluster'] = hc.fit_predict(X_scaled)
+
+# 8. Visualize customer segments using scatter plots
+fig, axes = plt.subplots(1, 2, figsize=(14, 5))
+sns.scatterplot(data=df, x='Annual Income (k$)', y='Spending Score (1-100)', hue='KMeans_Cluster', palette='Set1', s=70, ax=axes[0])
+axes[0].set_title('K-Means Customer Segments')
+
+sns.scatterplot(data=df, x='Annual Income (k$)', y='Spending Score (1-100)', hue='HC_Cluster', palette='Set2', s=70, ax=axes[1])
+axes[1].set_title('Hierarchical Customer Segments')
+plt.tight_layout()
+plt.show()
+
+# 9. Analyze characteristics of each cluster
+print("Cluster Summary (Mean Values):\n")
+print(df.groupby('KMeans_Cluster')[['Annual Income (k$)', 'Spending Score (1-100)']].mean().round(2))

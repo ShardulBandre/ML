@@ -1,0 +1,39 @@
+# MLDL Practical Lab - 6: K-Nearest Neighbors on Diabetes Dataset
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import confusion_matrix, accuracy_score, precision_score, recall_score
+
+# Load dataset
+df = pd.read_csv('diabetes.csv')
+print("Dataset Shape:", df.shape)
+print("Missing Values:\n", df.isnull().sum())
+
+# Separate features and target
+X = df.drop(columns=['Outcome'])
+y = df['Outcome']
+
+# Split into training (75%) and testing (25%) sets and scale features
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+# Implement K-Nearest Neighbors (k=5)
+knn = KNeighborsClassifier(n_neighbors=5)
+knn.fit(X_train, y_train)
+y_pred = knn.predict(X_test)
+
+# Compute evaluation metrics
+cm = confusion_matrix(y_test, y_pred)
+acc = accuracy_score(y_test, y_pred)
+err = 1 - acc
+prec = precision_score(y_test, y_pred)
+rec = recall_score(y_test, y_pred)
+
+print("\nConfusion Matrix:\n", cm)
+print(f"Accuracy:   {acc:.4f}")
+print(f"Error Rate: {err:.4f}")
+print(f"Precision:  {prec:.4f}")
+print(f"Recall:     {rec:.4f}")

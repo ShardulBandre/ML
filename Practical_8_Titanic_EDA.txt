@@ -1,0 +1,40 @@
+# MLDL Practical Lab - 8: Data Preparation & EDA (Titanic Dataset)
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# A. Read dataset
+df = pd.read_csv('titanic_dataset.csv')
+
+# B. Shape, missing values, data types, duplicates, averages, and gender counts
+print("Shape:", df.shape)
+print("\nMissing Values:\n", df.isnull().sum())
+print("\nData Types:\n", df.dtypes)
+print("\nDuplicate Records:", df.duplicated().sum())
+print(f"\nAverage Age: {df['Age'].mean():.2f}")
+print(f"Average Fare: {df['Fare'].mean():.2f}")
+print("\nPassenger Counts by Sex:\n", df['Sex'].value_counts())
+
+# C. Extract specific columns
+df_sub = df[['Pclass', 'Sex', 'Age', 'Fare', 'Survived']].copy()
+
+# D. Handle missing values
+df_sub['Age'] = df_sub['Age'].fillna(df_sub['Age'].median())
+df_sub['Fare'] = df_sub['Fare'].fillna(df_sub['Fare'].median())
+
+# E. Generate histograms and boxplots for numerical features
+num_cols = ['Age', 'Fare']
+fig, axes = plt.subplots(2, 2, figsize=(12, 8))
+for i, col in enumerate(num_cols):
+    sns.histplot(df_sub[col], kde=True, ax=axes[i, 0], color='steelblue')
+    axes[i, 0].set_title(f'{col} Histogram')
+    sns.boxplot(x=df_sub[col], ax=axes[i, 1], color='lightcoral')
+    axes[i, 1].set_title(f'{col} Boxplot')
+plt.tight_layout()
+plt.show()
+
+# F. Visualize survival distribution
+plt.figure(figsize=(6, 4))
+sns.countplot(data=df_sub, x='Survived', hue='Sex', palette='pastel')
+plt.title('Survival Distribution by Sex (0 = No, 1 = Yes)')
+plt.show()

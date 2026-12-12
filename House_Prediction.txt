@@ -1,0 +1,39 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, mean_absolute_error, r2_score
+# 1. Read dataset and identify missing values
+df = pd.read_csv('House Price_dataset.csv')
+print("Missing Values:\n", df.isnull().sum())
+# 2. Analyze relationship between house size and price
+print(f"Correlation between size and price: {df['size'].corr(df['price']):.4f}")
+plt.figure(figsize=(7, 5))
+sns.scatterplot(x=df['size'], y=df['price'], alpha=0.6)
+plt.title('Relationship Between House Size and Price')
+plt.xlabel('House Size')
+plt.ylabel('Price')
+plt.show()
+# 3 & 4. Select input features and target variable
+features = ['beds', 'baths', 'size', 'zip_code']
+X = df[features]
+y = df['price']
+# 5. Split data into training (75%) and testing (25%) sets
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=42)
+# 6. Apply Linear Regression and predict prices
+model = LinearRegression()
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+# 7. Evaluate using MSE, MAE and R²
+print(f"MSE: {mean_squared_error(y_test, y_pred):,.2f}")
+print(f"MAE: {mean_absolute_error(y_test, y_pred):,.2f}")
+print(f"R² Score: {r2_score(y_test, y_pred):.4f}")
+# 8. Visualize actual versus predicted prices
+plt.figure(figsize=(7, 5))
+plt.scatter(y_test, y_pred, alpha=0.6, color='teal')
+plt.plot([y_test.min(), y_test.max()], [y_test.min(), y_test.max()], 'r--', lw=2)
+plt.xlabel('Actual Prices')
+plt.ylabel('Predicted Prices')
+plt.title('Actual vs Predicted House Prices')
+plt.show()
